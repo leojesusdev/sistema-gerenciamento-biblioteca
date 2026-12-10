@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Início</h2>
+<p>Sistema para catalogar livros e usuários, controlar empréstimos e devoluções e gerar relatórios.</p>
+
+<section class="cards">
+  <div class="card"><strong>{{ total_livros }}</strong><span>livros cadastrados</span></div>
+  <div class="card"><strong>{{ disponiveis }}</strong><span>livros disponíveis</span></div>
+  <div class="card"><strong>{{ total_usuarios }}</strong><span>usuários cadastrados</span></div>
+  <div class="card"><strong>{{ ativos }}</strong><span>empréstimos ativos</span></div>
+</section>
+
+<h3>Livros cadastrados</h3>
+{% if livros %}
+<table>
+  <tr><th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Disponíveis</th></tr>
+  {% for livro in livros %}
+  <tr><td>{{ livro.id }}</td><td>{{ livro.titulo }}</td><td>{{ livro.autor }}</td><td>{{ livro.ano_publicacao }}</td><td>{{ livro.copias_disponiveis }}/{{ livro.total_copias }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum livro cadastrado ainda. Comece em <a href="{{ url_for('livros') }}">Livros</a>.</p>
+{% endif %}
+
+<h3>Empréstimos ativos</h3>
+{% if emprestimos %}
+<table>
+  <tr><th>ID</th><th>Livro</th><th>Usuário</th><th>Data</th></tr>
+  {% for e in emprestimos %}
+  <tr><td>{{ e.id }}</td><td>{{ e.titulo }}</td><td>{{ e.nome }}</td><td>{{ e.data_emprestimo }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum livro emprestado no momento.</p>
+{% endif %}
+{% endblock %}

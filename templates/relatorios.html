@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Relatórios</h2>
+
+<h3>Livros disponíveis</h3>
+{% if disponiveis %}
+<table>
+  <tr><th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Disponíveis</th></tr>
+  {% for livro in disponiveis %}
+  <tr><td>{{ livro.id }}</td><td>{{ livro.titulo }}</td><td>{{ livro.autor }}</td><td>{{ livro.ano_publicacao }}</td><td>{{ livro.copias_disponiveis }}/{{ livro.total_copias }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum livro disponível no momento.</p>
+{% endif %}
+
+<h3>Livros emprestados</h3>
+{% if emprestados %}
+<table>
+  <tr><th>ID</th><th>Livro</th><th>Usuário</th><th>Data</th></tr>
+  {% for e in emprestados %}
+  <tr><td>{{ e.id }}</td><td>{{ e.titulo }}</td><td>{{ e.nome }}</td><td>{{ e.data_emprestimo }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum livro emprestado no momento.</p>
+{% endif %}
+
+<h3>Usuários cadastrados</h3>
+{% if usuarios %}
+<table>
+  <tr><th>ID</th><th>Nome</th><th>CPF</th><th>Contato</th></tr>
+  {% for usuario in usuarios %}
+  <tr><td>{{ usuario.id }}</td><td>{{ usuario.nome }}</td><td>{{ usuario.cpf }}</td><td>{{ usuario.contato }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum usuário cadastrado.</p>
+{% endif %}
+{% endblock %}

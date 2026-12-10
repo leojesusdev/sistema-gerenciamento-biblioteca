@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Usuários</h2>
+
+<form method="post" class="formulario">
+  <h3>Cadastrar usuário</h3>
+  <label>Nome <input type="text" name="nome" required></label>
+  <label>CPF <input type="text" name="cpf" placeholder="000.000.000-00" required></label>
+  <label>Contato <input type="text" name="contato" required></label>
+  <button type="submit">Cadastrar usuário</button>
+</form>
+
+<h3>Usuários cadastrados</h3>
+{% if usuarios %}
+<table>
+  <tr><th>ID</th><th>Nome</th><th>CPF</th><th>Contato</th><th></th></tr>
+  {% for usuario in usuarios %}
+  <tr>
+    <td>{{ usuario.id }}</td><td>{{ usuario.nome }}</td><td>{{ usuario.cpf }}</td><td>{{ usuario.contato }}</td>
+    <td>
+      <form method="post" action="{{ url_for('excluir_usuario', usuario_id=usuario.id) }}" onsubmit="return confirm('Excluir este usuário?')">
+        <button type="submit" class="perigo">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum usuário cadastrado.</p>
+{% endif %}
+{% endblock %}
